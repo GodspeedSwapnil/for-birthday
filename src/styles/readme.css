@@ -1,0 +1,147 @@
+.readme-app {
+  min-height: 100%;
+  color: #33272a;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.65;
+  user-select: text;
+}
+
+.readme-menu-bar {
+  display: flex;
+  gap: 20px;
+  padding: 4px 10px;
+  color: #3e3033;
+  background: #efe7dd;
+  border: 1px solid #d5c8bb;
+  border-bottom: 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.readme-menu-bar span:first-letter {
+  text-decoration: underline;
+}
+
+.readme-document {
+  padding: 18px 20px;
+  background: #fffdfa;
+  border: 1px solid #d5c8bb;
+}
+
+.readme-document-header {
+  padding-bottom: 12px;
+}
+
+.readme-file-label {
+  margin-bottom: 4px;
+  color: #78686a;
+  font-size: 10px;
+  letter-spacing: 0.045em;
+  overflow-wrap: anywhere;
+}
+
+.readme-document-header h2 {
+  color: #531021;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.readme-section {
+  padding: 12px 0;
+  border-top: 1px dashed #d8cbbf;
+}
+
+.readme-section h3 {
+  margin-bottom: 6px;
+  color: #6e182d;
+  font-size: 11px;
+  letter-spacing: 0.035em;
+  line-height: 1.5;
+}
+
+.readme-section p {
+  line-height: 1.75;
+}
+
+.readme-list {
+  display: grid;
+  gap: 4px;
+  padding-left: 18px;
+}
+
+.readme-list li::marker {
+  color: #8e2b43;
+}
+
+.readme-application-list,
+.readme-command-list {
+  display: grid;
+  gap: 8px;
+}
+
+.readme-application dt,
+.readme-command dt {
+  color: #531021;
+  font-weight: 700;
+}
+
+.readme-application dd,
+.readme-command dd {
+  padding-left: 12px;
+  color: #55484a;
+}
+
+.readme-app code {
+  color: #6e182d;
+  font-family: inherit;
+  font-size: 0.96em;
+  overflow-wrap: anywhere;
+}
+
+.readme-command {
+  display: grid;
+  grid-template-columns: minmax(112px, 145px) 1fr;
+  gap: 4px 10px;
+}
+
+.readme-command dd {
+  padding-left: 0;
+}
+
+.readme-document-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
+  color: #78686a;
+  border-top: 1px solid #d8cbbf;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+.readme-document-footer span {
+  color: #8e2b43;
+  animation: readme-cursor-blink 1.1s steps(2, start) infinite;
+}
+
+@keyframes readme-cursor-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 420px) {
+  .readme-document {
+    padding: 14px 12px;
+  }
+
+  .readme-command {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .readme-command dd {
+    padding-left: 12px;
+  }
+}

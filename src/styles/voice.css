@@ -1,0 +1,418 @@
+/* Voice.exe — Retro Cassette Player */
+.voice-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 100%;
+  margin: -18px;
+  padding: 20px 18px 18px;
+  background-color: var(--window-inner-bg);
+  background-image: radial-gradient(rgba(110, 24, 45, 0.045) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Cassette Body */
+.cassette-deck {
+  width: 100%;
+  max-width: 440px;
+  background: #fffdfa;
+  border: 2px solid #8a7874;
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow:
+    0 10px 24px rgba(43, 31, 34, 0.14),
+    inset 2px 2px 0px #ffffff,
+    inset -2px -2px 0px #d5c7bb;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Cassette Sticker Label */
+.cassette-label {
+  background: linear-gradient(180deg, #fae8eb 0%, #f5dce1 100%);
+  border: 1px solid var(--dusty-pink);
+  border-radius: 6px;
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+
+.cassette-label-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px dashed var(--dusty-pink);
+  padding-bottom: 6px;
+}
+
+.cassette-side-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: #fffdfa;
+  background: var(--burgundy);
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+.cassette-meta-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--burgundy);
+  opacity: 0.85;
+}
+
+.cassette-track-info {
+  text-align: center;
+}
+
+.cassette-track-title {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--burgundy);
+  line-height: 1.25;
+  margin-bottom: 3px;
+}
+
+.cassette-track-subtitle {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Cassette Tape Window with Reels */
+.cassette-window {
+  background: #2b1f22;
+  border: 2px solid #5a4b48;
+  border-radius: 26px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.55);
+}
+
+.cassette-reel {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fdfaf4;
+  border: 3px solid var(--dusty-pink);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px #433236;
+}
+
+.cassette-reel.is-spinning {
+  animation: spinReel 2.6s linear infinite;
+}
+
+.cassette-reel-hub {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--burgundy);
+  border: 2px solid #2b1f22;
+}
+
+.cassette-reel-spoke {
+  position: absolute;
+  width: 3px;
+  height: 100%;
+  background: rgba(110, 24, 45, 0.28);
+  border-radius: 2px;
+}
+
+.cassette-reel-spoke.spoke-2 {
+  transform: rotate(60deg);
+}
+
+.cassette-reel-spoke.spoke-3 {
+  transform: rotate(120deg);
+}
+
+@keyframes spinReel {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Center Equalizer & Tape Bridge */
+.cassette-bridge {
+  flex: 1;
+  height: 30px;
+  background: #1a1214;
+  border: 1px solid #4a3a3d;
+  border-radius: 4px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 8px;
+}
+
+.eq-bar {
+  width: 4px;
+  height: 5px;
+  background: var(--dusty-pink);
+  border-radius: 2px;
+  transition: height 0.2s ease, opacity 0.2s ease;
+  opacity: 0.45;
+}
+
+.eq-bar.is-active {
+  opacity: 1;
+  background: linear-gradient(180deg, #fae8eb 0%, var(--dusty-pink) 50%, var(--burgundy-light) 100%);
+  animation: eqBounce 0.75s ease-in-out infinite alternate;
+}
+
+.eq-bar.is-active:nth-child(2) {
+  animation-delay: 0.15s;
+  animation-duration: 0.6s;
+}
+
+.eq-bar.is-active:nth-child(3) {
+  animation-delay: 0.3s;
+  animation-duration: 0.85s;
+}
+
+.eq-bar.is-active:nth-child(4) {
+  animation-delay: 0.1s;
+  animation-duration: 0.68s;
+}
+
+.eq-bar.is-active:nth-child(5) {
+  animation-delay: 0.25s;
+  animation-duration: 0.78s;
+}
+
+@keyframes eqBounce {
+  0% {
+    height: 4px;
+  }
+  100% {
+    height: 18px;
+  }
+}
+
+/* Cassette Bottom Trapezoid Detail */
+.cassette-bottom-ridge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 10px 0;
+}
+
+.cassette-screw {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cfc2b5;
+  border: 1px solid #96877c;
+  box-shadow: inset 1px 1px 1px rgba(0, 0, 0, 0.25);
+}
+
+.cassette-screw-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+/* Player Controls Panel */
+.voice-controls-panel {
+  width: 100%;
+  max-width: 440px;
+  background: #fffdfa;
+  border: 1px solid #d5c8bb;
+  border-radius: 6px;
+  padding: 12px 14px;
+  box-shadow: inset 1px 1px 0px #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.voice-seek-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.voice-time {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-dark);
+  min-width: 38px;
+  text-align: center;
+}
+
+.voice-range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: #e9ded2;
+  border: 1px solid #c5b6a8;
+  outline: none;
+  cursor: pointer;
+}
+
+.voice-range:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.voice-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--burgundy);
+  border: 2px solid #fffdfa;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.voice-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--burgundy);
+  border: 2px solid #fffdfa;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.voice-buttons-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.voice-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: linear-gradient(180deg, var(--burgundy-light) 0%, var(--burgundy) 100%);
+  border: 2px solid var(--burgundy-dark);
+  border-radius: 4px;
+  color: #fffdfa;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow:
+    0 3px 8px rgba(110, 24, 45, 0.25),
+    inset 1px 1px 0px rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.voice-play-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #9d324c 0%, #7d1b33 100%);
+}
+
+.voice-play-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.voice-play-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.voice-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  background: #f5eee6;
+  border: 1px solid #dcd0c3;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.voice-status-pill.is-error {
+  color: var(--burgundy);
+  background: var(--dusty-pink-light);
+  border-color: var(--dusty-pink);
+}
+
+/* Error Notice Box */
+.voice-error-banner {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--dusty-pink-light);
+  border: 1px solid var(--dusty-pink);
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--burgundy-dark);
+}
+
+/* Warm Message Footer */
+.voice-message-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--burgundy);
+  padding: 2px 8px;
+}
+
+@media (max-width: 480px) {
+  .voice-shell {
+    padding: 14px 12px;
+    gap: 12px;
+  }
+
+  .cassette-deck {
+    padding: 10px;
+  }
+
+  .cassette-track-title {
+    font-size: 16px;
+  }
+
+  .cassette-window {
+    padding: 8px 12px;
+  }
+
+  .cassette-reel {
+    width: 36px;
+    height: 36px;
+  }
+}

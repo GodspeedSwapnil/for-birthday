@@ -1,0 +1,212 @@
+/* Boot Screen Styles */
+.boot-container {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #2e5f64 0%, #1e4145 70%, #142a2d 100%);
+  color: #fffdf9;
+  z-index: 9999;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.boot-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  background-size: 100% 4px;
+  opacity: 0.4;
+  z-index: 1;
+}
+
+.boot-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 540px;
+  background: rgba(253, 250, 244, 0.96);
+  border: 3px solid #8e2b43;
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.45),
+    inset 2px 2px 0px #ffffff,
+    inset -2px -2px 0px rgba(110, 24, 45, 0.3);
+  border-radius: 4px;
+  padding: 32px 28px;
+  color: #2b1f22;
+  text-align: center;
+}
+
+.boot-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fae8eb;
+  border: 1px solid #d89ba5;
+  color: #6e182d;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+.boot-title {
+  font-family: var(--font-heading);
+  font-size: 38px;
+  font-weight: 700;
+  color: #6e182d;
+  line-height: 1.15;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+.boot-subtitle {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  color: #8e2b43;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  margin-bottom: 24px;
+}
+
+.boot-terminal-box {
+  background: #201a1c;
+  border: 2px inset #9e8d88;
+  border-radius: 3px;
+  padding: 14px 16px;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #f7d1d8;
+  margin-bottom: 24px;
+  min-height: 84px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: inset 1px 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.boot-log-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.4;
+}
+
+.boot-log-bullet {
+  color: #e8a2af;
+}
+
+.boot-progress-section {
+  margin-bottom: 28px;
+}
+
+.boot-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: #6f5f63;
+  margin-bottom: 8px;
+}
+
+.boot-progress-track {
+  height: 22px;
+  background: #e6ded6;
+  border: 2px solid #a8988e;
+  border-radius: 3px;
+  padding: 2px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.boot-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8e2b43 0%, #d89ba5 100%);
+  border-radius: 1px;
+  transition: width 0.15s ease-out;
+  position: relative;
+  background-size: 20px 20px;
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.15) 75%,
+    transparent 75%,
+    transparent
+  );
+}
+
+.boot-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 24px;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 800;
+  color: #fffdf9;
+  background: linear-gradient(180deg, #8e2b43 0%, #6e182d 100%);
+  border: 2px solid #531021;
+  border-radius: 4px;
+  box-shadow: 
+    0 4px 12px rgba(110, 24, 45, 0.35),
+    inset 1px 1px 0px rgba(255, 255, 255, 0.35),
+    inset -1px -1px 0px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.boot-enter-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #9f344e 0%, #7d1c34 100%);
+  box-shadow: 
+    0 6px 16px rgba(110, 24, 45, 0.45),
+    inset 1px 1px 0px rgba(255, 255, 255, 0.5);
+}
+
+.boot-enter-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.boot-enter-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.boot-footer-note {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #8c7c7f;
+  margin-top: 18px;
+}
+
+@media (max-width: 480px) {
+  .boot-card {
+    padding: 24px 18px;
+  }
+  .boot-title {
+    font-size: 30px;
+  }
+  .boot-subtitle {
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+}

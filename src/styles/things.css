@@ -1,0 +1,342 @@
+/* 23-but still a kid.exe — Scrapbook Birthday Cards */
+.things-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 100%;
+  margin: -18px;
+  padding: 18px 16px 24px;
+  background-color: var(--window-inner-bg);
+  background-image:
+    radial-gradient(rgba(110, 24, 45, 0.04) 1px, transparent 1px);
+  background-size: 18px 18px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Header */
+.things-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed #cdbcb0;
+}
+
+.things-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.things-title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--burgundy);
+  line-height: 1.2;
+}
+
+.things-subtitle {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.things-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.things-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--burgundy);
+  background: var(--dusty-pink-light);
+  border: 1px solid var(--dusty-pink);
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.things-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: #efe7dc;
+  border: 1px solid #cbbcb0;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: inset 1px 1px 0px #fff;
+}
+
+.things-reset-btn:hover {
+  background: var(--dusty-pink-light);
+  color: var(--burgundy);
+  border-color: var(--dusty-pink);
+}
+
+/* Card Grid */
+.things-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px 16px;
+  padding: 4px 2px;
+}
+
+/* Individual Card — Hidden State */
+.things-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 170px;
+  background: #fffdfa;
+  border: 1px solid #dfd3c6;
+  border-radius: 3px;
+  padding: 16px 14px;
+  cursor: pointer;
+  text-align: center;
+  box-shadow:
+    0 4px 12px rgba(43, 31, 34, 0.08),
+    0 1px 3px rgba(43, 31, 34, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.things-card:hover {
+  border-color: var(--dusty-pink);
+  box-shadow:
+    0 8px 20px rgba(110, 24, 45, 0.12),
+    0 2px 5px rgba(43, 31, 34, 0.06);
+}
+
+.things-card.is-locked {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.things-card-hint.is-locked {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--burgundy);
+  line-height: 1.35;
+}
+
+.things-card-hint.is-locked svg {
+  flex-shrink: 0;
+}
+
+/* Card number badge (unrevealed) */
+.things-card-number {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--dusty-pink);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.things-card-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.3px;
+}
+
+/* Tape decoration on unrevealed cards */
+.things-card-tape {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2.5deg);
+  width: 44px;
+  height: 13px;
+  background: rgba(216, 155, 165, 0.6);
+  border-left: 1px dashed rgba(255, 255, 255, 0.6);
+  border-right: 1px dashed rgba(255, 255, 255, 0.6);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  pointer-events: none;
+}
+
+/* Sticker decoration */
+.things-card-sticker {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* Card — Revealed State */
+.things-card.is-revealed {
+  cursor: default;
+  background: #fffdf9;
+  border-color: var(--dusty-pink);
+  border-style: solid;
+}
+
+.things-card.is-revealed .things-card-tape {
+  background: rgba(216, 155, 165, 0.45);
+}
+
+.things-revealed-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--burgundy);
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.things-revealed-text {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-dark);
+  text-align: left;
+  word-break: break-word;
+}
+
+/* Special Card 08 — Hidden */
+.things-card.is-special {
+  border: 2px dashed var(--dusty-pink);
+  background: linear-gradient(180deg, #fffdf9 0%, #fdf5f7 100%);
+}
+
+.things-card.is-special .things-card-number {
+  color: var(--burgundy);
+}
+
+/* Special Card 08 — Revealed */
+.things-card.is-special.is-revealed {
+  background: linear-gradient(180deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+  border: 2px solid var(--burgundy-dark);
+  box-shadow:
+    0 10px 28px rgba(110, 24, 45, 0.3),
+    inset 1px 1px 0px rgba(255, 255, 255, 0.15);
+}
+
+.things-card.is-special.is-revealed .things-revealed-label {
+  color: var(--dusty-pink);
+}
+
+.things-card.is-special.is-revealed .things-revealed-text {
+  color: #fdfaf4;
+  font-size: 14px;
+}
+
+.things-card.is-special.is-revealed .things-card-sticker {
+  opacity: 1;
+  font-size: 20px;
+  color: var(--dusty-pink);
+}
+
+.things-card.is-special.is-revealed .things-card-tape {
+  background: rgba(216, 155, 165, 0.35);
+}
+
+.things-special-heart {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  color: var(--dusty-pink);
+  opacity: 0.6;
+}
+
+/* Completion Message */
+.things-completion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 20px 18px;
+  background: #fffdfa;
+  border: 2px dashed var(--dusty-pink);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(110, 24, 45, 0.08);
+}
+
+.things-completion-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--dusty-pink-light);
+  border: 1px solid var(--dusty-pink);
+  color: var(--burgundy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.things-completion-text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-dark);
+  max-width: 440px;
+}
+
+.things-completion-text strong {
+  color: var(--burgundy);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .things-shell {
+    padding: 14px 12px 20px;
+    gap: 12px;
+  }
+
+  .things-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .things-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+
+  .things-card {
+    min-height: 150px;
+    padding: 14px 10px;
+  }
+
+  .things-card-number {
+    font-size: 24px;
+  }
+
+  .things-revealed-text {
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 374px) {
+  .things-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
