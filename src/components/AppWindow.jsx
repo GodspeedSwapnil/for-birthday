@@ -7,6 +7,7 @@ import VoiceApp from '../applications/VoiceApp';
 import ThingsApp from '../applications/ThingsApp';
 import FunApp from '../applications/FunApp';
 import ReadmeApp from '../applications/ReadmeApp';
+import LetterApp from '../applications/LetterApp';
 import PlaceholderApp from '../applications/PlaceholderApp';
 
 export default function AppWindow({
@@ -18,11 +19,18 @@ export default function AppWindow({
   dragConstraintsRef,
 }) {
   const [isMaximized, setIsMaximized] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
   const windowRef = useRef(null);
 
   const toggleMaximize = (e) => {
     e.stopPropagation();
     setIsMaximized(!isMaximized);
+  };
+
+  const closeWindow = (e) => {
+    e.stopPropagation();
+    setIsClosing(true);
+    onClose();
   };
 
   return (
@@ -61,10 +69,7 @@ export default function AppWindow({
             type="button"
             className="window-btn"
             title="Minimize"
-            onClick={(e) => {
-              e.stopPropagation();
-              onClose();
-            }}
+            onClick={closeWindow}
           >
             <Minus size={11} strokeWidth={2.5} />
           </button>
@@ -80,10 +85,7 @@ export default function AppWindow({
             type="button"
             className="window-btn window-btn-close"
             title="Close"
-            onClick={(e) => {
-              e.stopPropagation();
-              onClose();
-            }}
+            onClick={closeWindow}
           >
             <X size={12} strokeWidth={2.5} />
           </button>
@@ -102,6 +104,8 @@ export default function AppWindow({
           <FunApp />
         ) : app.id === 'readme' ? (
           <ReadmeApp />
+        ) : app.id === 'letter' ? (
+          <LetterApp isClosing={isClosing} />
         ) : (
           <PlaceholderApp app={app} />
         )}

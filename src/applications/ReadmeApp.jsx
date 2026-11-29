@@ -19,7 +19,7 @@ const APPLICATIONS = [
   {
     name: 'Fun.exe',
     description:
-      'Hosts Catch the Sunshine, a personality quiz, and a timed local-video experience.',
+      'Hosts Catch the Sunshine, a height-increase simulator, and a timed local-video experience.',
   },
   {
     name: 'Letter.exe',

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Gamepad2, Sun, HelpCircle, Gift, Play, Lock } from 'lucide-react';
+import { Gamepad2, Sun, Ruler, Gift, Play, Lock } from 'lucide-react';
 import CatchSunshineGame from './CatchSunshineGame';
 import MysterySurprise from './MysterySurprise';
-import QuizApp from './QuizApp';
+import HeightApp from './HeightApp';
 import '../styles/fun.css';
 
 const ARCADE_GAMES = [
@@ -16,12 +16,11 @@ const ARCADE_GAMES = [
     icon: Sun,
   },
   {
-    id: 'quiz',
-    title: 'Bhoomi Quiz',
-    description:
-      'A personalised birthday personality quiz with very scientific results.',
+    id: 'height',
+    title: 'Height.exe',
+    description: 'A very advanced simulator for becoming taller instantly.',
     status: 'ready',
-    icon: HelpCircle,
+    icon: Ruler,
   },
   {
     id: 'surprise',
@@ -141,16 +140,16 @@ export default function FunApp() {
           >
             <CatchSunshineGame onBack={() => setActiveGame('home')} />
           </motion.div>
-        ) : activeGame === 'quiz' ? (
+        ) : activeGame === 'height' ? (
           <motion.div
-            key="bhoomi-quiz"
+            key="height-enhancement"
             style={{ height: '100%', display: 'flex', flexDirection: 'column' }}
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.18 }}
           >
-            <QuizApp onBack={() => setActiveGame('home')} />
+            <HeightApp onBack={() => setActiveGame('home')} />
           </motion.div>
         ) : (
           <motion.div

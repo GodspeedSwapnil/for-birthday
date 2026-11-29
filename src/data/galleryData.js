@@ -8,7 +8,7 @@ export const GALLERY_ITEMS = [
   {
     id: 'photo-1',
     type: 'photo',
-    src: './assets/photos/her/1.jpeg',
+    src: '/assets/photos/her/WhatsApp Image 2026-11-25 at 21.48.50.jpeg',
     caption: '',
     tilt: -1.8,
     scale: 0.97,
@@ -17,7 +17,7 @@ export const GALLERY_ITEMS = [
   {
     id: 'photo-2',
     type: 'photo',
-    src: './assets/photos/her/2.jpeg',
+    src: '/assets/photos/us/WhatsApp Image 2026-11-27 at 22.32.52.jpeg',
     caption: '',
     tilt: 1.4,
     scale: 1.02,
@@ -26,7 +26,7 @@ export const GALLERY_ITEMS = [
   {
     id: 'photo-3',
     type: 'photo',
-    src: './assets/photos/her/3.jpeg',
+    src: '/assets/photos/us/WhatsApp Image 2026-11-28 at 23.08.31.jpeg',
     caption: '',
     tilt: -1.1,
     scale: 0.96,
@@ -35,7 +35,7 @@ export const GALLERY_ITEMS = [
   {
     id: 'photo-4',
     type: 'photo',
-    src: './assets/photos/us/1.jpeg',
+    src: '/assets/photos/us/WhatsApp Image 2026-11-28 at 23.08.51.jpeg',
     caption: '',
     tilt: 1.6,
     scale: 1.03,
@@ -44,7 +44,7 @@ export const GALLERY_ITEMS = [
   {
     id: 'photo-5',
     type: 'photo',
-    src: './assets/photos/us/2.jpeg',
+    src: '/assets/photos/memories/WhatsApp Image 2026-11-27 at 22.32.49.jpeg',
     caption: '',
     tilt: -1.5,
     scale: 0.98,
@@ -53,7 +53,7 @@ export const GALLERY_ITEMS = [
   {
     id: 'photo-6',
     type: 'photo',
-    src: './assets/photos/us/3.jpeg',
+    src: '/assets/photos/memories/WhatsApp Image 2026-11-27 at 22.32.50.jpeg',
     caption: '',
     tilt: 1.2,
     scale: 1.04,
@@ -62,7 +62,7 @@ export const GALLERY_ITEMS = [
   {
     id: 'photo-7',
     type: 'photo',
-    src: './assets/photos/memories/1.jpeg',
+    src: '/assets/photos/memories/WhatsApp Image 2026-11-27 at 22.32.50 (1).jpeg',
     caption: '',
     tilt: -1.4,
     scale: 0.97,
@@ -71,19 +71,10 @@ export const GALLERY_ITEMS = [
   {
     id: 'photo-8',
     type: 'photo',
-    src: './assets/photos/memories/2.jpeg',
+    src: '/assets/photos/memories/WhatsApp Image 2026-11-27 at 22.32.51.jpeg',
     caption: '',
     tilt: 1.8,
     scale: 1.02,
     size: 'small',
-  },
-  {
-    id: 'photo-9',
-    type: 'photo',
-    src: './assets/photos/memories/3.jpeg',
-    caption: '',
-    tilt: -0.9,
-    scale: 0.96,
-    size: 'large',
   },
 ];

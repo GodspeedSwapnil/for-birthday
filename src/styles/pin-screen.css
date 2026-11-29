@@ -1,0 +1,257 @@
+.pin-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 24px;
+  color: #2b1f22;
+  background: radial-gradient(circle at center, #2e5f64 0%, #1e4145 75%, #142a2d 100%);
+}
+
+.pin-screen-scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.16) 50%
+  );
+  background-size: 100% 4px;
+  opacity: 0.32;
+}
+
+.pin-window {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 480px);
+  overflow: hidden;
+  border: 2px solid #531021;
+  border-radius: 4px;
+  background: #fdfaf4;
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.38),
+    inset 1px 1px 0 #fff;
+}
+
+.pin-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+  padding: 6px 9px;
+  color: #fffdfa;
+  background: linear-gradient(90deg, #6e182d, #8e2b43);
+  border-bottom: 1px solid #531021;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25px;
+}
+
+.pin-titlebar-label,
+.pin-titlebar-lights {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pin-titlebar-lights {
+  gap: 4px;
+}
+
+.pin-titlebar-lights i {
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+}
+
+.pin-card {
+  padding: 28px 30px 24px;
+  text-align: center;
+}
+
+.pin-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 16px;
+  padding: 5px 10px;
+  color: #6e182d;
+  background: #fae8eb;
+  border: 1px solid #d89ba5;
+  border-radius: 20px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.pin-card h1 {
+  color: #6e182d;
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 6vw, 30px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pin-subtitle {
+  margin-top: 8px;
+  color: #6f5f63;
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.pin-form {
+  margin-top: 28px;
+}
+
+.pin-label {
+  display: block;
+  margin-bottom: 9px;
+  color: #6e182d;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.35px;
+}
+
+.pin-input-wrap {
+  position: relative;
+  width: min(100%, 260px);
+  margin: 0 auto;
+}
+
+.pin-input {
+  width: 100%;
+  height: 52px;
+  padding: 8px 48px 8px 16px;
+  color: #531021;
+  background: #fffdfa;
+  border: 2px inset #b9aaa0;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.45em;
+  text-align: center;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pin-input:focus {
+  border-color: #8e2b43;
+  outline: 2px solid rgba(142, 43, 67, 0.18);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(216, 155, 165, 0.2);
+}
+
+.pin-visibility-btn {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  color: #6f5f63;
+  border-radius: 3px;
+  transform: translateY(-50%);
+}
+
+.pin-visibility-btn:hover {
+  color: #6e182d;
+  background: #fae8eb;
+}
+
+.pin-feedback {
+  min-height: 24px;
+  margin: 7px auto 8px;
+  color: #8e2b43;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.pin-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  color: #fffdfa;
+  background: linear-gradient(180deg, #8e2b43, #6e182d);
+  border: 2px solid #531021;
+  border-radius: 4px;
+  box-shadow:
+    0 3px 8px rgba(110, 24, 45, 0.22),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.pin-submit-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.pin-submit-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.pin-footer {
+  margin-top: 20px;
+  color: #78686a;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.pin-success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 100px;
+  margin-top: 20px;
+  padding: 15px;
+  color: #6e182d;
+  background: #fae8eb;
+  border: 1px solid #d89ba5;
+  border-radius: 4px;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+@media (max-width: 480px) {
+  .pin-screen {
+    padding: 16px;
+  }
+
+  .pin-card {
+    padding: 24px 18px 20px;
+  }
+
+  .pin-titlebar {
+    font-size: 9px;
+  }
+
+  .pin-success {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-input,
+  .pin-submit-btn {
+    transition: none;
+  }
+}
